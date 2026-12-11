@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lydmemes</title>
-<meta name="claude:search" content="Et nytårs-soundboard med fyrværkeri, guld og glinsende knapper som pyntekugler, hvor man trykker på en knap og hører en kort lyd eller et lydmeme. Over lydene er der et område med eksempler. Man kan afspille med tastaturet. Midnatsblå baggrund med guld og en nedtælling til nytår. Man kan sætte et mærke med en sætning på en lyd.">
+<meta name="claude:search" content="Et nytårs-soundboard med fyrværkeri, guld og knapper som røde og gyldne papirlanterner, hvor man trykker på en knap og hører en kort lyd eller et lydmeme. Over lydene er der et område med eksempler. Man kan afspille med tastaturet. Lakrød baggrund med guld, skymønstre, papirlanterner og en nedtælling til nytår. Man kan sætte et mærke med en sætning på en lyd.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: nytårsfest – larmende, glimtende, i godt humør
-   IDEA: et soundboard til nytårsaften: knapperne er glinsende pynt-kugler under fyrværkeri
+/* VOICE: nytårsfest med et strejf af kinesisk nytår – larmende, glimtende, i godt humør
+   IDEA: et soundboard til nytårsaften: knapperne er røde og gyldne papirlanterner under fyrværkeri
    PICTURE: fyrværkeri over titlen, derunder panelet af kugler
-   COLOUR and TYPE: midnatsblå nat med guld, champagne og fyrværkerifarver; Bungee Shade til titlen, Bungee og Rubik til resten
+   COLOUR and TYPE: dyb lakrød nat med guld, et strejf af jade; skymønster i baggrunden; Bungee Shade til titlen, Bungee og Rubik til resten
    LAYOUT: fyrværkeri-header med nedtælling, kontroller, eksempler, alle lyde */
-:root{color-scheme:dark;--bg:#0b0a26;--panel:#16133d;--ink:#fff6e3;--mute:#b9b1dc;--line:#302a66;--gold:#f6c945;--gold2:#ffe9a3;--pink:#ff4fa3}
+:root{color-scheme:dark;--bg:#2a0509;--panel:#4a0b12;--ink:#fff4e0;--mute:#f0c9b8;--line:#7a1d22;--gold:#f6c945;--gold2:#ffe9a3;--pink:#ff6b4a}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3a1d6e 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#14306b 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke='%23f6c945' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M20 70c0-12 14-18 22-10 2-12 20-14 24-2 10-4 18 6 12 14H24c-3 0-4-1-4-2z'/%3E%3Cpath d='M38 66c0-6 8-8 10-2M60 62c2-6 10-6 10 0'/%3E%3Cpath d='M100 30c0-9 10-13 16-7 2-9 15-10 18-1 8-3 13 4 9 10h-40c-2 0-3-1-3-2z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(1100px 600px at 80% -10%,#a3121c 0,transparent 60%),radial-gradient(900px 500px at -10% 40%,#6e0a14 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,12 +27,16 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3a1d6e 0,tran
 <style>
 header{position:relative;overflow:hidden;padding-top:clamp(36px,6vw,72px)!important}
 #fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hang{position:absolute;top:0;right:max(3vw,8px);width:clamp(110px,20vw,220px);height:auto;pointer-events:none;filter:drop-shadow(0 0 22px rgb(255 80 40/.45))}
+.hang .l1{transform-origin:60px 0;animation:sway 3.2s ease-in-out infinite alternate}
+.hang .l2{transform-origin:168px 0;animation:sway 2.6s ease-in-out infinite alternate-reverse}
+@media(max-width:600px){.hang{width:96px;opacity:.85}}
 header .wrap{position:relative}
 header h1{font:400 clamp(40px,8vw,76px)/1 "Bungee Shade",Bungee,Rubik,sans-serif;margin:0;background:linear-gradient(180deg,var(--gold2) 10%,var(--gold) 55%,#c8901a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgb(246 201 69/.35))}
 .count{margin-top:18px;display:inline-block}
 .count .lbl{display:block;font:600 14px Rubik,sans-serif;color:var(--gold2);margin:0 0 8px 2px}
 .clock{display:flex;gap:clamp(6px,1.5vw,12px);align-items:flex-start}
-.clock div{min-width:clamp(62px,15vw,92px);padding:10px 8px 8px;border-radius:14px;background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.03));border:1.5px solid rgb(246 201 69/.45);text-align:center;box-shadow:0 8px 24px rgb(0 0 0/.3)}
+.clock div{min-width:clamp(62px,15vw,92px);padding:10px 8px 8px;border-radius:14px;background:linear-gradient(180deg,#b3141f,#6e0a12);border:1.5px solid rgb(246 201 69/.45);text-align:center;box-shadow:0 8px 24px rgb(0 0 0/.3)}
 .clock b{display:block;font:400 clamp(28px,6vw,44px)/1 Bungee,Rubik,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgb(246 201 69/.45)}
 .clock span{display:block;margin-top:6px;font:600 12px Rubik,sans-serif;color:var(--mute)}
 .ny{font:400 clamp(24px,5vw,36px)/1.1 Bungee,Rubik,sans-serif;color:var(--gold)}
@@ -42,7 +46,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
 .btn.stop{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:#2a1d00}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 </style>
-<header class="band"><canvas id="fw" aria-hidden="true"></canvas><div class="wrap">
+<header class="band"><canvas id="fw" aria-hidden="true"></canvas><svg class="hang" viewBox="0 0 220 230" aria-hidden="true"><defs><radialGradient id="lg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#e8262e"/><stop offset="1" stop-color="#7a0a12"/></radialGradient></defs><g class="l1"><line x1="60" y1="0" x2="60" y2="58" stroke="#f6c945" stroke-width="2"/><rect x="38" y="54" width="44" height="10" rx="4" fill="#f6c945"/><ellipse cx="60" cy="106" rx="46" ry="44" fill="url(#lg)"/><path d="M38 70q-8 36 0 72M82 70q8 36 0 72M60 62v88" stroke="#7a0a12" stroke-opacity=".5" fill="none" stroke-width="2"/><rect x="38" y="146" width="44" height="10" rx="4" fill="#f6c945"/><path d="M60 156v34" stroke="#d81b3c" stroke-width="3"/><path d="M54 190h12l-2 22h-8z" fill="#d81b3c"/></g><g class="l2"><line x1="168" y1="0" x2="168" y2="30" stroke="#f6c945" stroke-width="2"/><rect x="152" y="28" width="32" height="8" rx="3" fill="#f6c945"/><ellipse cx="168" cy="64" rx="34" ry="32" fill="url(#lg)"/><path d="M168 34v62" stroke="#7a0a12" stroke-opacity=".5" stroke-width="2"/><rect x="152" y="94" width="32" height="8" rx="3" fill="#f6c945"/><path d="M168 102v24" stroke="#d81b3c" stroke-width="3"/><path d="M164 126h8l-1 16h-6z" fill="#d81b3c"/></g></svg><div class="wrap">
   <h1>Lydmemes</h1>
   <div class="count" id="count"><span class="lbl" id="cLbl">Nedtælling til nytår 2027</span><div class="clock" aria-hidden="true"><div><b id="cD">--</b><span>dage</span></div><div><b id="cH">--</b><span>timer</span></div><div><b id="cM">--</b><span>min</span></div><div><b id="cS">--</b><span>sek</span></div></div></div>
   <p>Danske lydmemes til nytårsaften. Tryk på en knap for at afspille lyden, og tryk igen for at stoppe den.</p>
@@ -52,19 +56,22 @@ header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
 <style>
 .board{position:relative;box-shadow:0 20px 50px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.06);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(12px,2vw,22px);padding:clamp(16px,3vw,30px);background:var(--panel);border-radius:24px;border:2px solid var(--line)}
 .pad{--c:#ff3d7f;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:6px;color:var(--ink);cursor:pointer;font:600 15px/1.25 Rubik,sans-serif;text-align:center}
-.key{width:clamp(96px,22vw,128px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff) 0 12%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000),0 14px 22px rgb(0 0 0/.28);transition:transform .08s,box-shadow .08s}
-.key::before{content:"";position:absolute;left:50%;top:-10px;width:22px;height:14px;transform:translateX(-50%);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#8a6a1c,var(--gold2),#8a6a1c);box-shadow:0 2px 0 rgb(0 0 0/.3)}
+.key{width:clamp(92px,21vw,120px);aspect-ratio:1/1.08;border-radius:46%/50%;position:relative;margin:10px 0 14px;background:repeating-linear-gradient(90deg,transparent 0 17%,rgb(0 0 0/.13) 17% 18%),radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--c) 40%,#fff3c4) 0 18%,var(--c) 55%,color-mix(in srgb,var(--c) 60%,#000) 100%);box-shadow:0 0 26px color-mix(in srgb,var(--c) 55%,transparent),0 12px 22px rgb(0 0 0/.35);transition:transform .08s,box-shadow .08s}
+.key::before{content:"";position:absolute;left:50%;top:-9px;width:52%;height:12px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(180deg,var(--gold2),#b8861c);box-shadow:0 calc(clamp(92px,21vw,120px)*1.08 + 6px) 0 #b8861c}
+.key i{position:absolute;left:50%;bottom:-24px;width:3px;height:18px;transform:translateX(-50%);background:linear-gradient(var(--gold),#d8261c);border-radius:2px}
+.key i::after{content:"";position:absolute;left:50%;top:10px;width:10px;height:12px;transform:translateX(-50%);border-radius:2px 2px 5px 5px;background:repeating-linear-gradient(90deg,#d8261c 0 2px,#a8101a 2px 3px)}
 .key::after{content:"";position:absolute;inset:30%;border-radius:50%;border:4px solid rgb(255 255 255/.85);border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg);opacity:0}
-.pad:active .key{transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000),0 4px 8px rgb(0 0 0/.25)}
-.pad.on .key{box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent),0 0 34px var(--c);animation:pulse .7s ease-in-out infinite alternate}
+.pad:active .key{transform:translateY(4px) scale(.97)}
+.pad.on .key{box-shadow:0 0 0 5px rgb(246 201 69/.35),0 0 44px var(--c),0 0 80px color-mix(in srgb,var(--c) 60%,transparent);animation:sway 1.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .pad.on .key::after{opacity:1;animation:spin .9s linear infinite}
 @keyframes pulse{to{filter:brightness(1.18)}}
 @keyframes spin{to{transform:rotate(405deg)}}
 .pad .kbd{font:600 12px Rubik,sans-serif;color:var(--mute)}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
 .sec{font:400 22px/1.2 Bungee,Rubik,sans-serif;margin:0 0 14px;color:var(--gold2)}
-.exboard{margin-bottom:clamp(24px,4vw,40px);background:linear-gradient(160deg,#2a1f55,#1b1647);border-color:rgb(246 201 69/.45)}
-.board::before{content:"";position:absolute;left:24px;right:24px;top:-2px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px,var(--pink) 22px 36px,transparent 36px 44px,#3aa8ff 44px 58px,transparent 58px 66px,#20c997 66px 80px,transparent 80px 88px)}
+.exboard{margin-bottom:clamp(24px,4vw,40px);background:linear-gradient(160deg,#6a1018,#4a0b12);border-color:rgb(246 201 69/.6)}
+.board::before{content:"";position:absolute;left:24px;right:24px;top:-2px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 26px,#ff4a3d 26px 44px,transparent 44px 52px)}
 .cell{display:flex;flex-direction:column;align-items:center;gap:8px}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .tag,.addm{font:600 13px Rubik,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer}
@@ -140,7 +147,7 @@ footer input[type=file]{margin-top:10px;font:14px Rubik,sans-serif;color:var(--i
 <script src="neon-config.js?v=9"></script>
 <script>
 {
-const COLORS=['#f6c945','#ff4fa3','#3aa8ff','#a66bff','#cfd6e6','#20c997','#ff6b5b','#e8b86b'];
+const COLORS=['#e8262e','#f6b73c','#d81b3c','#ff7a3d','#c8102e','#f2a93b','#1f9e7a','#e63946'];
 const SOUNDS=(window.LYDE||[]).slice(),EX=(window.EKSEMPLER||[]).slice(),exBar=document.getElementById('exBar');
 const board=document.getElementById('board');
 const playing=new Map();
@@ -160,7 +167,7 @@ function play(k){
   el.play().catch(()=>{playing.delete(k);mark(k,false)});
   playing.set(k,el);mark(k,true);
 }
-exBar.innerHTML=EX.length?EX.map((s,i)=>`<button class="pad" data-k="e${i}" aria-pressed="false" style="--c:${COLORS[(i+3)%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span></button>`).join(''):'<p class="empty">Ingen eksempler endnu.</p>';
+exBar.innerHTML=EX.length?EX.map((s,i)=>`<button class="pad" data-k="e${i}" aria-pressed="false" style="--c:${COLORS[(i+3)%COLORS.length]}"><span class="key" aria-hidden="true"><i></i></span><span>${esc(s.name)}</span></button>`).join(''):'<p class="empty">Ingen eksempler endnu.</p>';
 exBar.addEventListener('click',e=>{const b=e.target.closest('.pad');if(b)play(b.dataset.k)});
 
 function tagsHtml(i){
@@ -170,7 +177,7 @@ function tagsHtml(i){
 }
 function render(){
   const list=SOUNDS.map((s,i)=>({s,i}));
-  board.innerHTML=list.length?list.map(({s,i})=>`<div class="cell"><button class="pad${playing.has('s'+i)?' on':''}" data-k="s${i}" aria-pressed="${playing.has('s'+i)}" style="--c:${COLORS[i%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span>${i<9?`<span class="kbd">Tast ${i+1}</span>`:''}</button><div data-tags="${i}">${tagsHtml(i)}</div></div>`).join(''):`<p class="empty">${SOUNDS.length?'':'Der er ingen lyde endnu.'}</p>`;
+  board.innerHTML=list.length?list.map(({s,i})=>`<div class="cell"><button class="pad${playing.has('s'+i)?' on':''}" data-k="s${i}" aria-pressed="${playing.has('s'+i)}" style="--c:${COLORS[i%COLORS.length]}"><span class="key" aria-hidden="true"><i></i></span><span>${esc(s.name)}</span>${i<9?`<span class="kbd">Tast ${i+1}</span>`:''}</button><div data-tags="${i}">${tagsHtml(i)}</div></div>`).join(''):`<p class="empty">${SOUNDS.length?'':'Der er ingen lyde endnu.'}</p>`;
 }
 function refreshTags(){board.querySelectorAll('[data-tags]').forEach(d=>{d.innerHTML=tagsHtml(+d.dataset.tags)});if(dList.open)fillList()}
 
@@ -263,7 +270,7 @@ function tick(){
   el.setAttribute('aria-label',`${Math.floor(d/864e5)} dage, ${Math.floor(d/36e5)%24} timer og ${Math.floor(d/6e4)%60} minutter til nytår`);
 }
 tick();setInterval(tick,1000);
-const cv=document.getElementById('fw'),cx=cv.getContext('2d'),C=['#f6c945','#ffe9a3','#ff4fa3','#3aa8ff','#a66bff','#20c997','#ffffff'];
+const cv=document.getElementById('fw'),cx=cv.getContext('2d'),C=['#f6c945','#ffe9a3','#ff3b30','#ff7a3d','#ffffff','#ffd24a'];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,P=[],next=0,run=false;
 function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 function burst(x,y){const c=C[Math.random()*C.length|0],n=40+Math.random()*30;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=1.5+Math.random()*2.8;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
