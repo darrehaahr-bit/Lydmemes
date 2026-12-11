@@ -60,12 +60,44 @@ header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
 .sec{font:400 20px/1.2 Bungee,Rubik,sans-serif;margin:0 0 12px}
 .exboard{margin-bottom:clamp(24px,4vw,40px);background:color-mix(in srgb,#ff3d7f 9%,var(--panel));border-color:color-mix(in srgb,#ff3d7f 35%,var(--line))}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tag,.addm{font:600 13px Rubik,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer}
+.addm{background:none;border:2px dashed var(--line);color:var(--mute)}
+.addm:hover{border-color:var(--mute);color:var(--ink)}
+.tag{background:#ffb400;border:0;color:#2a1a00;box-shadow:0 3px 0 #b07c00}
+.tag b{font-weight:800}
+.mstat{font-size:13px;color:var(--mute);margin:0 0 12px}
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100vw - 32px));background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(20 10 30/.55)}
+.dlg{padding:20px}
+.dlg h3{font:400 19px/1.2 Bungee,Rubik,sans-serif;margin:0 0 4px}
+.dlg .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.dlg label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.dlg input[type=text],.dlg textarea{width:100%;font:16px Rubik,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.dlg textarea{min-height:90px;resize:vertical}
+.seg{display:flex;gap:8px}.seg label{margin:0;flex:1}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:2px solid var(--line);font-weight:600;cursor:pointer}
+.seg input:checked+span{background:#ff3d7f;border-color:#ff3d7f;color:#fff}
+.seg input:focus-visible+span{outline:3px solid #ffb400;outline-offset:2px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mlist li{border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.mlist .who{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:600}
+.mlist .when{font:600 12px Rubik,sans-serif;color:var(--mute);background:var(--bg);border-radius:999px;padding:2px 8px}
+.mlist .reveal{margin-top:8px;width:100%;text-align:left;font:15px/1.4 Rubik,sans-serif;background:var(--bg);border:0;border-radius:10px;padding:10px;color:var(--ink);cursor:pointer;min-height:44px}
+.mlist .reveal.hid{color:var(--mute);font-style:italic}
+.mlist .row{display:flex;justify-content:flex-end;margin-top:6px}
+.lnk{background:none;border:0;color:var(--mute);font:600 13px Rubik,sans-serif;cursor:pointer;min-height:36px;text-decoration:underline}
+.err{color:#d6164f;font-size:14px;margin:8px 0 0;min-height:1em}
 .note{font-size:13px;color:var(--mute);margin:12px 4px 0}
 @media(max-width:600px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main class="band" style="padding-top:0"><div class="wrap">
   <section aria-labelledby="exH"><h2 class="sec" id="exH">Eksempler</h2><div class="board exboard" id="exBar"></div></section>
   <h2 class="sec">Alle lyde</h2>
+  <p class="mstat" id="mstat">Tryk på "+ Sætning", hvis du har en sætning klar til en lyd. Så kan alle se, at du har én.</p>
   <div class="board" id="board" aria-live="polite"></div>
   <p class="note">Taster 1–9 afspiller de første ni lyde, mellemrum stopper alt.</p>
 </div></main>
@@ -84,7 +116,23 @@ footer input[type=file]{margin-top:10px;font:14px Rubik,sans-serif;color:var(--i
   </details>
 </div></footer>
 
-<script src="lyde.js?v=6"></script>
+<dialog id="dAdd"><form class="dlg" id="fAdd" method="dialog">
+  <h3>Sætning klar</h3><p class="sub" id="addSub"></p>
+  <label for="mName">Dit navn</label><input type="text" id="mName" maxlength="30" required autocomplete="given-name">
+  <label>Siger du den før eller efter lyden?</label>
+  <div class="seg"><label><input type="radio" name="when" value="før" checked><span>Før lyden</span></label><label><input type="radio" name="when" value="efter"><span>Efter lyden</span></label></div>
+  <label for="mText">Din sætning</label><textarea id="mText" maxlength="240" required placeholder="Den bliver skjult for de andre, indtil de trykker på den"></textarea>
+  <p class="err" id="addErr"></p>
+  <div class="acts"><button type="button" class="btn" id="addCancel">Annullér</button><button type="submit" class="btn stop">Sæt mærke</button></div>
+</form></dialog>
+<dialog id="dList"><div class="dlg">
+  <h3 id="listH"></h3><p class="sub">Tryk på en sætning for at se den.</p>
+  <ul class="mlist" id="mlist"></ul>
+  <div class="acts"><button type="button" class="btn" id="addMore">+ Tilføj sætning</button><button type="button" class="btn stop" id="listClose">Luk</button></div>
+</div></dialog>
+
+<script src="lyde.js?v=7"></script>
+<script src="firebase-config.js?v=7"></script>
 <script>
 {
 const COLORS=['#ff3d7f','#ffb400','#2fb8ff','#7ad148','#a25bff','#ff7a2f','#18c9a4','#ff5b5b'];
@@ -92,6 +140,10 @@ const SOUNDS=(window.LYDE||[]).slice(),EX=(window.EKSEMPLER||[]).slice(),exBar=d
 const board=document.getElementById('board'),q=document.getElementById('q'),vol=document.getElementById('vol');
 const playing=new Map();
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const keyOf=s=>s.src.replace(/^.*\//,'').replace(/\.[^.]+$/,'').replace(/[^a-z0-9-]/gi,'-');
+let MARKS={};// soundKey -> [{id,name,text,when,t}]
+const store={ready:false,add:null,remove:null};
+
 function mark(k,on){const b=document.querySelector(`[data-k="${k}"]`);if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
 function stop(i){const el=playing.get(i);if(!el)return;el.pause();el.currentTime=0;playing.delete(i);mark(i,false)}
 function stopAll(){[...playing.keys()].forEach(stop)}
@@ -105,19 +157,74 @@ function play(k){
 }
 exBar.innerHTML=EX.length?EX.map((s,i)=>`<button class="pad" data-k="e${i}" aria-pressed="false" style="--c:${COLORS[(i+3)%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span></button>`).join(''):'<p class="empty">Ingen eksempler endnu.</p>';
 exBar.addEventListener('click',e=>{const b=e.target.closest('.pad');if(b)play(b.dataset.k)});
+
+function tagsHtml(i){
+  const m=MARKS[keyOf(SOUNDS[i])]||[];
+  const tag=m.length?`<button class="tag" data-list="${i}"><b>${m.length}</b> ${m.length===1?'sætning':'sætninger'} klar</button>`:'';
+  return `<div class="tags">${tag}<button class="addm" data-add="${i}">+ Sætning</button></div>`;
+}
 function render(){
   const term=q.value.trim().toLowerCase();
   const list=SOUNDS.map((s,i)=>({s,i})).filter(o=>o.s.name.toLowerCase().includes(term));
-  board.innerHTML=list.length?list.map(({s,i})=>`<button class="pad${playing.has('s'+i)?' on':''}" data-k="s${i}" aria-pressed="${playing.has('s'+i)}" style="--c:${COLORS[i%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span>${i<9?`<span class="kbd">Tast ${i+1}</span>`:''}</button>`).join(''):`<p class="empty">${SOUNDS.length?'Ingen lyde matcher din søgning.':'Der er ingen lyde endnu.'}</p>`;
+  board.innerHTML=list.length?list.map(({s,i})=>`<div class="cell"><button class="pad${playing.has('s'+i)?' on':''}" data-k="s${i}" aria-pressed="${playing.has('s'+i)}" style="--c:${COLORS[i%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span>${i<9?`<span class="kbd">Tast ${i+1}</span>`:''}</button><div data-tags="${i}">${tagsHtml(i)}</div></div>`).join(''):`<p class="empty">${SOUNDS.length?'Ingen lyde matcher din søgning.':'Der er ingen lyde endnu.'}</p>`;
 }
-board.addEventListener('click',e=>{const b=e.target.closest('.pad');if(b)play(b.dataset.k)});
+function refreshTags(){board.querySelectorAll('[data-tags]').forEach(d=>{d.innerHTML=tagsHtml(+d.dataset.tags)});if(dList.open)fillList()}
+
+// dialogs
+const dAdd=document.getElementById('dAdd'),fAdd=document.getElementById('fAdd'),dList=document.getElementById('dList');
+const mName=document.getElementById('mName'),mText=document.getElementById('mText'),addErr=document.getElementById('addErr');
+let cur=-1;const shown=new Set();
+try{mName.value=localStorage.getItem('lm-name')||''}catch(e){}
+function openAdd(i){
+  cur=i;addErr.textContent='';
+  if(!store.ready){addErr.textContent='Mærker virker ikke lige nu – prøv igen om lidt.'}
+  document.getElementById('addSub').textContent=SOUNDS[i].name;mText.value='';
+  if(dList.open)dList.close();dAdd.showModal();(mName.value?mText:mName).focus();
+}
+function fillList(){
+  const m=(MARKS[keyOf(SOUNDS[cur])]||[]).slice().sort((a,b)=>a.t-b.t);
+  document.getElementById('listH').textContent=SOUNDS[cur].name;
+  document.getElementById('mlist').innerHTML=m.length?m.map(x=>`<li><div class="who"><span>${esc(x.name)}</span><span class="when">${x.when==='efter'?'Efter lyden':'Før lyden'}</span></div><button class="reveal${shown.has(x.id)?'':' hid'}" data-rev="${esc(x.id)}">${shown.has(x.id)?esc(x.text):'Skjult sætning – tryk for at se den'}</button><div class="row"><button class="lnk" data-del="${esc(x.id)}">Fjern mærket</button></div></li>`).join(''):'<li>Ingen sætninger endnu.</li>';
+}
+function openList(i){cur=i;fillList();dList.showModal()}
+board.addEventListener('click',e=>{
+  const p=e.target.closest('.pad');if(p)return play(p.dataset.k);
+  const a=e.target.closest('[data-add]');if(a)return openAdd(+a.dataset.add);
+  const l=e.target.closest('[data-list]');if(l)return openList(+l.dataset.list);
+});
+document.getElementById('addCancel').onclick=()=>dAdd.close();
+document.getElementById('listClose').onclick=()=>dList.close();
+document.getElementById('addMore').onclick=()=>openAdd(cur);
+document.getElementById('mlist').addEventListener('click',async e=>{
+  const r=e.target.closest('[data-rev]');if(r){const id=r.dataset.rev;shown.has(id)?shown.delete(id):shown.add(id);fillList();return}
+  const d=e.target.closest('[data-del]');if(d&&store.ready){d.disabled=true;d.textContent='Fjerner…';try{await store.remove(keyOf(SOUNDS[cur]),d.dataset.del)}catch(err){d.disabled=false;d.textContent='Kunne ikke fjerne – prøv igen'}}
+});
+fAdd.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=mName.value.trim(),text=mText.value.trim(),when=fAdd.querySelector('input[name=when]:checked').value;
+  if(!name||!text){addErr.textContent='Skriv både navn og sætning.';return}
+  if(!store.ready){addErr.textContent='Mærker virker ikke lige nu – prøv igen om lidt.';return}
+  const btn=fAdd.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Gemmer…';
+  try{await store.add(keyOf(SOUNDS[cur]),{name,text,when,t:Date.now()});try{localStorage.setItem('lm-name',name)}catch(x){}dAdd.close()}
+  catch(err){addErr.textContent='Kunne ikke gemme. Tjek internettet og prøv igen.'}
+  btn.disabled=false;btn.textContent='Sæt mærke';
+});
+
 q.addEventListener('input',render);
 vol.addEventListener('input',()=>playing.forEach(el=>el.volume=+vol.value));
 document.getElementById('stopAll').addEventListener('click',stopAll);
-document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '){e.preventDefault();stopAll()}else if(/^[1-9]$/.test(e.key)&&SOUNDS[+e.key-1])play('s'+(e.key-1))});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||dAdd.open||dList.open)return;if(e.key===' '){e.preventDefault();stopAll()}else if(/^[1-9]$/.test(e.key)&&SOUNDS[+e.key-1])play('s'+(e.key-1))});
 document.getElementById('files').addEventListener('change',e=>{for(const f of e.target.files)SOUNDS.push({name:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),src:URL.createObjectURL(f)});e.target.value='';render()});
 render();
+
+// shared storage
+const mstat=document.getElementById('mstat');
+window.LM_STORE=(impl)=>{Object.assign(store,impl,{ready:true});};
+window.LM_SET_MARKS=(m)=>{MARKS=m||{};refreshTags()};
+window.LM_STATUS=(txt)=>{if(txt)mstat.textContent=txt};
+if(!window.FIREBASE_CONFIG&&!window.NEON_CONFIG)mstat.textContent='Mærker ("sætning klar") er ikke slået til endnu.';
 }
 </script>
+
 </body>
 </html>
