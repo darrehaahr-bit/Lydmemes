@@ -11,3 +11,9 @@ window.LYDE = [
   { name: "Lina Rafn – Stærke kvinder",    src: "lyde/lina-rafn-staerke-kvinder.mp3" },
   { name: "BS – Røv",                      src: "lyde/bs-roev.mp3" }
 ];
+
+// Eksempler i bjælken øverst på siden.
+// Tilføj et nyt eksempel: læg mp3-filen i mappen "eksempler" og tilføj en linje herunder.
+window.EKSEMPLER = [
+  { name: "Eksempel 1", src: "eksempler/eksempel-1.mp3" }
+];
