@@ -132,7 +132,7 @@ footer input[type=file]{margin-top:10px;font:14px Rubik,sans-serif;color:var(--i
 </div></dialog>
 
 <script src="lyde.js?v=7"></script>
-<script src="firebase-config.js?v=7"></script>
+<script src="neon-config.js?v=7"></script>
 <script>
 {
 const COLORS=['#ff3d7f','#ffb400','#2fb8ff','#7ad148','#a25bff','#ff7a2f','#18c9a4','#ff5b5b'];
@@ -222,7 +222,32 @@ const mstat=document.getElementById('mstat');
 window.LM_STORE=(impl)=>{Object.assign(store,impl,{ready:true});};
 window.LM_SET_MARKS=(m)=>{MARKS=m||{};refreshTags()};
 window.LM_STATUS=(txt)=>{if(txt)mstat.textContent=txt};
-if(!window.FIREBASE_CONFIG&&!window.NEON_CONFIG)mstat.textContent='Mærker ("sætning klar") er ikke slået til endnu.';
+if(!window.NEON_URL)mstat.textContent='Mærker ("sætning klar") er ikke slået til endnu.';
+}
+</script>
+<script type="module">
+// Neon: deler mærkerne mellem alle telefoner (tjekker for nye hvert 4. sekund)
+if(window.NEON_URL){
+  try{
+    const {neon}=await import('https://cdn.jsdelivr.net/npm/@neondatabase/serverless@0.10.4/+esm');
+    const sql=neon(window.NEON_URL,{disableWarningInBrowsers:true});
+    let busy=false,fails=0;
+    async function pull(){
+      if(busy)return;busy=true;
+      try{
+        const rows=await sql`SELECT id,sound,name,sentence,placement,extract(epoch from created_at)*1000 AS t FROM marks ORDER BY id`;
+        const m={};for(const r of rows)(m[r.sound]=m[r.sound]||[]).push({id:String(r.id),name:String(r.name),text:String(r.sentence),when:r.placement==='efter'?'efter':'før',t:+r.t});
+        LM_SET_MARKS(m);if(fails)LM_STATUS('Tryk på "+ Sætning", hvis du har en sætning klar til en lyd. Så kan alle se, at du har én.');fails=0;
+      }catch(e){console.error(e);if(++fails===2)LM_STATUS('Kunne ikke hente mærkerne – prøver igen…')}
+      busy=false;
+    }
+    LM_STORE({
+      add:async(k,x)=>{await sql`INSERT INTO marks(sound,name,sentence,placement) VALUES(${k},${x.name.slice(0,30)},${x.text.slice(0,240)},${x.when})`;await pull()},
+      remove:async(k,id)=>{await sql`DELETE FROM marks WHERE id=${+id}`;await pull()}
+    });
+    pull();setInterval(()=>{if(!document.hidden)pull()},4000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+  }catch(e){console.error(e);LM_STATUS('Kunne ikke forbinde til databasen.')}
 }
 </script>
 
