@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lydmemes</title>
-<meta name="claude:search" content="Et nytårs-soundboard med fyrværkeri, guld og glinsende knapper som pyntekugler, hvor man trykker på en knap og hører en kort lyd eller et lydmeme. Over lydene er der et område med eksempler. Man kan søge i lydene, justere lydstyrken, stoppe alle lyde og afspille med tastaturet. Midnatsblå baggrund med guld og en nedtælling til nytår. Man kan sætte et mærke med en sætning på en lyd.">
+<meta name="claude:search" content="Et nytårs-soundboard med fyrværkeri, guld og glinsende knapper som pyntekugler, hvor man trykker på en knap og hører en kort lyd eller et lydmeme. Over lydene er der et område med eksempler. Man kan afspille med tastaturet. Midnatsblå baggrund med guld og en nedtælling til nytår. Man kan sætte et mærke med en sætning på en lyd.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -32,10 +32,6 @@ header h1{font:400 clamp(40px,8vw,76px)/1 "Bungee Shade",Bungee,Rubik,sans-serif
 .count{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 16px;border-radius:999px;background:rgb(246 201 69/.12);border:1.5px solid rgb(246 201 69/.5);color:var(--gold2);font:600 15px Rubik,sans-serif}
 .count b{font:400 18px Bungee,Rubik,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
 header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
-.bar input[type=search]{flex:1 1 220px;font:16px Rubik,sans-serif;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
-.bar label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
-.bar input[type=range]{width:120px;accent-color:var(--gold)}
 .btn{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--mute)}
 .btn.stop{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:#2a1d00}
@@ -45,11 +41,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
   <h1>Lydmemes</h1>
   <div class="count" id="count">Nytår 2027</div>
   <p>Danske lydmemes til nytårsaften. Tryk på en knap for at afspille lyden, og tryk igen for at stoppe den.</p>
-  <div class="bar">
-    <input type="search" id="q" placeholder="Søg efter en lyd…" aria-label="Søg efter en lyd">
-    <label>Lydstyrke <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8"></label>
-    <button class="btn stop" id="stopAll">Stop alle</button>
-  </div>
+
 </div></header>
 
 <style>
@@ -107,7 +99,7 @@ dialog::backdrop{background:rgb(5 4 20/.7);backdrop-filter:blur(3px)}
   <h2 class="sec">Alle lyde</h2>
   <p class="mstat" id="mstat">Tryk på "+ Sætning", hvis du har en sætning klar til en lyd. Så kan alle se, at du har én.</p>
   <div class="board" id="board" aria-live="polite"></div>
-  <p class="note">Taster 1–9 afspiller de første ni lyde, mellemrum stopper alt.</p>
+  <p class="note">Taster 1–9 afspiller de første ni lyde, mellemrum stopper alle lyde.</p>
 </div></main>
 
 <style>
@@ -145,7 +137,7 @@ footer input[type=file]{margin-top:10px;font:14px Rubik,sans-serif;color:var(--i
 {
 const COLORS=['#f6c945','#ff4fa3','#3aa8ff','#a66bff','#cfd6e6','#20c997','#ff6b5b','#e8b86b'];
 const SOUNDS=(window.LYDE||[]).slice(),EX=(window.EKSEMPLER||[]).slice(),exBar=document.getElementById('exBar');
-const board=document.getElementById('board'),q=document.getElementById('q'),vol=document.getElementById('vol');
+const board=document.getElementById('board');
 const playing=new Map();
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const keyOf=s=>s.src.replace(/^.*\//,'').replace(/\.[^.]+$/,'').replace(/[^a-z0-9-]/gi,'-');
@@ -158,7 +150,7 @@ function stopAll(){[...playing.keys()].forEach(stop)}
 function play(k){
   if(playing.has(k)){stop(k);return}
   const s=(k[0]==='e'?EX:SOUNDS)[+k.slice(1)];if(!s)return;
-  const el=new Audio(s.src);el.volume=+vol.value;
+  const el=new Audio(s.src);el.volume=1;
   el.onended=()=>{playing.delete(k);mark(k,false)};
   el.play().catch(()=>{playing.delete(k);mark(k,false)});
   playing.set(k,el);mark(k,true);
@@ -172,9 +164,8 @@ function tagsHtml(i){
   return `<div class="tags">${tag}<button class="addm" data-add="${i}">+ Sætning</button></div>`;
 }
 function render(){
-  const term=q.value.trim().toLowerCase();
-  const list=SOUNDS.map((s,i)=>({s,i})).filter(o=>o.s.name.toLowerCase().includes(term));
-  board.innerHTML=list.length?list.map(({s,i})=>`<div class="cell"><button class="pad${playing.has('s'+i)?' on':''}" data-k="s${i}" aria-pressed="${playing.has('s'+i)}" style="--c:${COLORS[i%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span>${i<9?`<span class="kbd">Tast ${i+1}</span>`:''}</button><div data-tags="${i}">${tagsHtml(i)}</div></div>`).join(''):`<p class="empty">${SOUNDS.length?'Ingen lyde matcher din søgning.':'Der er ingen lyde endnu.'}</p>`;
+  const list=SOUNDS.map((s,i)=>({s,i}));
+  board.innerHTML=list.length?list.map(({s,i})=>`<div class="cell"><button class="pad${playing.has('s'+i)?' on':''}" data-k="s${i}" aria-pressed="${playing.has('s'+i)}" style="--c:${COLORS[i%COLORS.length]}"><span class="key" aria-hidden="true"></span><span>${esc(s.name)}</span>${i<9?`<span class="kbd">Tast ${i+1}</span>`:''}</button><div data-tags="${i}">${tagsHtml(i)}</div></div>`).join(''):`<p class="empty">${SOUNDS.length?'':'Der er ingen lyde endnu.'}</p>`;
 }
 function refreshTags(){board.querySelectorAll('[data-tags]').forEach(d=>{d.innerHTML=tagsHtml(+d.dataset.tags)});if(dList.open)fillList()}
 
@@ -218,9 +209,6 @@ fAdd.addEventListener('submit',async e=>{
   btn.disabled=false;btn.textContent='Sæt mærke';
 });
 
-q.addEventListener('input',render);
-vol.addEventListener('input',()=>playing.forEach(el=>el.volume=+vol.value));
-document.getElementById('stopAll').addEventListener('click',stopAll);
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||dAdd.open||dList.open)return;if(e.key===' '){e.preventDefault();stopAll()}else if(/^[1-9]$/.test(e.key)&&SOUNDS[+e.key-1])play('s'+(e.key-1))});
 document.getElementById('files').addEventListener('change',e=>{for(const f of e.target.files)SOUNDS.push({name:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),src:URL.createObjectURL(f)});e.target.value='';render()});
 render();
