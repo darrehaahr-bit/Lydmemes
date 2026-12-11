@@ -29,8 +29,13 @@ header{position:relative;overflow:hidden;padding-top:clamp(36px,6vw,72px)!import
 #fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 header .wrap{position:relative}
 header h1{font:400 clamp(40px,8vw,76px)/1 "Bungee Shade",Bungee,Rubik,sans-serif;margin:0;background:linear-gradient(180deg,var(--gold2) 10%,var(--gold) 55%,#c8901a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgb(246 201 69/.35))}
-.count{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 16px;border-radius:999px;background:rgb(246 201 69/.12);border:1.5px solid rgb(246 201 69/.5);color:var(--gold2);font:600 15px Rubik,sans-serif}
-.count b{font:400 18px Bungee,Rubik,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.count{margin-top:18px;display:inline-block}
+.count .lbl{display:block;font:600 14px Rubik,sans-serif;color:var(--gold2);margin:0 0 8px 2px}
+.clock{display:flex;gap:clamp(6px,1.5vw,12px);align-items:flex-start}
+.clock div{min-width:clamp(62px,15vw,92px);padding:10px 8px 8px;border-radius:14px;background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.03));border:1.5px solid rgb(246 201 69/.45);text-align:center;box-shadow:0 8px 24px rgb(0 0 0/.3)}
+.clock b{display:block;font:400 clamp(28px,6vw,44px)/1 Bungee,Rubik,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgb(246 201 69/.45)}
+.clock span{display:block;margin-top:6px;font:600 12px Rubik,sans-serif;color:var(--mute)}
+.ny{font:400 clamp(24px,5vw,36px)/1.1 Bungee,Rubik,sans-serif;color:var(--gold)}
 header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
 .btn{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--mute)}
@@ -39,7 +44,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
 </style>
 <header class="band"><canvas id="fw" aria-hidden="true"></canvas><div class="wrap">
   <h1>Lydmemes</h1>
-  <div class="count" id="count">Nytår 2027</div>
+  <div class="count" id="count"><span class="lbl" id="cLbl">Nedtælling til nytår 2027</span><div class="clock" aria-hidden="true"><div><b id="cD">--</b><span>dage</span></div><div><b id="cH">--</b><span>timer</span></div><div><b id="cM">--</b><span>min</span></div><div><b id="cS">--</b><span>sek</span></div></div></div>
   <p>Danske lydmemes til nytårsaften. Tryk på en knap for at afspille lyden, og tryk igen for at stoppe den.</p>
 
 </div></header>
@@ -249,12 +254,13 @@ if(window.NEON_URL){
 
 <script>
 {
-const el=document.getElementById('count');
+const el=document.getElementById('count'),$=id=>document.getElementById(id);
 function tick(){
-  const now=new Date(),ny=new Date(now.getFullYear()+1,0,1),d=ny-now;
-  if(now.getMonth()===0&&now.getDate()===1){el.innerHTML='Godt nytår <b>'+now.getFullYear()+'</b>!';return}
-  const h=Math.floor(d/36e5),m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60,p=n=>String(n).padStart(2,'0');
-  el.innerHTML=h>=24?`<b>${Math.ceil(d/864e5)}</b> dage til nytår ${ny.getFullYear()}`:`<b>${p(h)}:${p(m)}:${p(sec)}</b> til nytår ${ny.getFullYear()}`;
+  const now=new Date(),ny=new Date(now.getFullYear()+1,0,1),d=ny-now,p=n=>String(n).padStart(2,'0');
+  if(now.getMonth()===0&&now.getDate()===1){el.innerHTML='<span class="ny">Godt nytår '+now.getFullYear()+'!</span>';return}
+  $('cLbl').textContent='Nedtælling til nytår '+ny.getFullYear();
+  $('cD').textContent=Math.floor(d/864e5);$('cH').textContent=p(Math.floor(d/36e5)%24);$('cM').textContent=p(Math.floor(d/6e4)%60);$('cS').textContent=p(Math.floor(d/1e3)%60);
+  el.setAttribute('aria-label',`${Math.floor(d/864e5)} dage, ${Math.floor(d/36e5)%24} timer og ${Math.floor(d/6e4)%60} minutter til nytår`);
 }
 tick();setInterval(tick,1000);
 const cv=document.getElementById('fw'),cx=cv.getContext('2d'),C=['#f6c945','#ffe9a3','#ff4fa3','#3aa8ff','#a66bff','#20c997','#ffffff'];
