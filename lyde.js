@@ -15,5 +15,6 @@ window.LYDE = [
 // Eksempler i bjælken øverst på siden.
 // Tilføj et nyt eksempel: læg mp3-filen i mappen "eksempler" og tilføj en linje herunder.
 window.EKSEMPLER = [
-  { name: "Eksempel 1", src: "eksempler/eksempel-1.mp3" }
+  { name: "Eksempel 1", src: "eksempler/eksempel-1.mp3" },
+  { name: "Eksempel 2", src: "eksempler/eksempel-2.mp3" }
 ];
